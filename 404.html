@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 – Oveja Perdida | FELPOS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #F50A6B;
+      --pink-pale: #fff0f7;
+      --dark: #1a0010;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; cursor: none !important; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--pink-pale);
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 40px 24px;
+      overflow: hidden;
+    }
+
+    /* Cursor */
+    #cursor { width:14px;height:14px;background:var(--pink);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%); }
+
+    /* Floating background circles */
+    .bg-blob {
+      position: fixed; border-radius: 50%;
+      background: radial-gradient(circle, rgba(245,10,107,.12) 0%, transparent 70%);
+      pointer-events: none; animation: floatBlob linear infinite;
+    }
+    @keyframes floatBlob {
+      0%   { transform: translateY(0) scale(1); }
+      50%  { transform: translateY(-40px) scale(1.05); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    .sheep-wrap {
+      position: relative; margin-bottom: 40px;
+      animation: sheepFloat 3s ease-in-out infinite;
+    }
+    @keyframes sheepFloat {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-16px); }
+    }
+    .sheep-wrap img { width: 200px; height: auto; filter: drop-shadow(0 20px 50px rgba(245,10,107,.3)); }
+
+    /* Dizzy stars */
+    .stars {
+      position: absolute;
+      top: -10px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px;
+      animation: spinStars 2s linear infinite;
+    }
+    @keyframes spinStars {
+      from { transform: translateX(-50%) rotate(0deg); }
+      to   { transform: translateX(-50%) rotate(360deg); }
+    }
+    .star { font-size: 20px; }
+
+    .error-code {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(80px, 18vw, 160px);
+      font-weight: 800;
+      color: var(--pink);
+      line-height: 1;
+      -webkit-text-stroke: 3px var(--pink);
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      letter-spacing: -4px;
+      position: relative;
+    }
+    .error-code::after {
+      content: '404';
+      position: absolute; inset: 0;
+      -webkit-text-fill-color: var(--pink);
+      opacity: 0.08;
+      transform: translate(6px, 6px);
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(24px, 4vw, 40px);
+      font-weight: 800; color: var(--dark);
+      margin-bottom: 16px; line-height: 1.1;
+    }
+    h1 span { color: var(--pink); }
+
+    p {
+      font-size: 16px; color: #888;
+      line-height: 1.7; font-weight: 300;
+      max-width: 440px; margin-bottom: 40px;
+    }
+
+    .btn-home {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 40px;
+      background: var(--pink); color: white;
+      border-radius: 60px;
+      font-family: 'Syne', sans-serif;
+      font-size: 15px; font-weight: 700;
+      text-decoration: none; letter-spacing: 1px;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 10px 40px rgba(245,10,107,.35);
+    }
+    .btn-home:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(245,10,107,.45); }
+
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px;
+      width: 54px; height: 54px;
+      background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.4);
+      text-decoration: none;
+      transition: transform .2s;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float svg { width: 28px; height: 28px; fill: white; }
+  </style>
+</head>
+<body>
+
+<div id="cursor"></div>
+
+<!-- Background blobs -->
+<div class="bg-blob" style="width:500px;height:500px;top:-100px;left:-150px;animation-duration:8s;"></div>
+<div class="bg-blob" style="width:400px;height:400px;bottom:-80px;right:-100px;animation-duration:10s;animation-delay:2s;"></div>
+
+<div class="sheep-wrap">
+  <div class="stars">
+    <span class="star">⭐</span>
+    <span class="star">✨</span>
+    <span class="star">⭐</span>
+  </div>
+  <img src="LOGO_FELPOS.png" alt="Oveja FELPOS perdida" />
+</div>
+
+<div class="error-code">404</div>
+
+<h1>¡Oveja <span>perdida!</span></h1>
+<p>
+  Esta página se escapó del rebaño. No encontramos lo que buscás,
+  pero sí tenemos las alfombras más lindas del mundo 🐑
+</p>
+
+<a href="index.html" class="btn-home">
+  🏠 Volver al inicio
+</a>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/50200000000?text=Hola%20FELPOS!" target="_blank" class="wa-float" title="WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.532 5.859L.054 23.02a.75.75 0 00.928.924l5.256-1.524A11.943 11.943 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.705 9.705 0 01-4.962-1.363l-.355-.212-3.68 1.066 1.04-3.578-.233-.368A9.706 9.706 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+
+<script>
+  const c = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    c.style.left = e.clientX + 'px';
+    c.style.top  = e.clientY + 'px';
+  });
+</script>
+</body>
+</html>
